@@ -1,122 +1,123 @@
 # AltGuard — Altcoin Safety Agent (CoinMarketCap)
 
-Agen AI yang memeriksa altcoin dari **data market CoinMarketCap** sebelum kamu masuk.
-Saudara dari [TailGuard](https://github.com/zfamsz/tailguard) (yang pakai CoinGecko
-onchain untuk token Solana baru). AltGuard pakai CoinMarketCap API v1 untuk
-altcoin umum: market cap, volume, volatilitas, suplai, umur listing.
+An AI agent that vets altcoins from **CoinMarketCap market data** before you buy in.
+Sibling of [TailGuard](https://github.com/zfamsz/tailguard) (which uses CoinGecko
+onchain data for new Solana tokens). AltGuard uses the CoinMarketCap API v1 for
+general altcoins: market cap, volume, volatility, supply, listing age.
 
 Author: **zfamsz** · License: MIT
 
-## Jujur dulu: apa yang TIDAK bisa dicek
+## Honest first: what it CANNOT check
 
-CoinMarketCap **tidak mempublikasikan** data holder, kunci likuiditas, atau
-data kontrak. Jadi AltGuard **tidak bisa** memeriksa:
+CoinMarketCap does **not publish** holder data, liquidity locks, or contract
+data. So AltGuard **cannot** check:
 
-- konsentrasi holder / top holder
+- holder concentration / top holders
 - liquidity lock
-- risiko kontrak (mint, honeypot, dll)
-- dompet tim / insider
+- contract risk (mint, honeypot, etc.)
+- team / insider wallets
 
-Skor AltGuard hanya dari **data market**. Skor tinggi artinya data market-nya
-kelihatan sehat — **bukan** berarti koinnya aman. Peringatan ini juga tampil
-di aplikasi (banner "Market-data only").
+AltGuard scores from **market data only**. A high score means the market data
+looks healthy — it does **not** mean the coin is safe. This warning also shows
+in the app (the "Market-data only" banner).
 
-## Cara pakai
+## How to use
 
-1. Buka `index.html` di browser (atau serve folder ini).
-2. Tanpa key: mode **SNAPSHOT DEMO** jalan dengan data contoh (11 altcoin).
-3. Klik **Run agent scan** — agen memeriksa 3 listing terbaru + 3 koin
-   teratas berdasarkan market cap, lalu menampilkan verdict board.
-4. **Investigate any altcoin**: ketik simbol (mis. `LINK`) untuk memeriksa
-   satu koin. Di mode snapshot hanya simbol yang ada di data contoh.
-5. Bintang (★) untuk masuk watchlist. **Copy report** menyalin laporan teks.
-6. Toggle **ID/EN** untuk bahasa Indonesia/Inggris.
+1. Open `index.html` in a browser (or serve this folder).
+2. Without a key: **SNAPSHOT DEMO** mode runs on sample data (11 altcoins).
+3. Click **Run agent scan** — the agent checks the 3 newest listings + the
+   top 3 coins by market cap, then shows the verdict board.
+4. **Investigate any altcoin**: type a symbol (e.g. `LINK`) to check one coin.
+   In snapshot mode only symbols present in the sample data work.
+5. Star (★) to add to the watchlist. **Copy report** copies a text report.
+6. The **ID/EN** toggle switches between Indonesian and English.
 
-## Mode live (BYOK)
+## Live mode (BYOK)
 
-1. Daftar key gratis di https://coinmarketcap.com/api/ (paket **Basic gratis**:
-   15.000 call/bulan, 30/menit — jatah akun famsz).
-2. Tempel key di panel "CoinMarketCap API key" → **Save key & go live**.
-3. Key hanya tersimpan di `localStorage` browser ini, tidak dikirim ke mana
-   pun kecuali `pro-api.coinmarketcap.com`. **Jangan pernah menempel key di
-   chat, file, atau repo.**
+1. Get a free key at https://coinmarketcap.com/api/ (free **Basic plan**:
+   15,000 calls/month, 30/minute — the famsz account's allowance).
+2. Paste the key in the "CoinMarketCap API key" panel → **Save key & go live**.
+3. The key is stored only in this browser's `localStorage`, and is never sent
+   anywhere except `pro-api.coinmarketcap.com`. **Never paste a key in chat,
+   in a file, or in a repo.**
 
-Mode live memakai 2 call per scan + 1–2 call per lookup. Aplikasi menahan
-jeda 2 detik antar call (batas 30/menit) dan menampilkan penghitung call sesi.
+Live mode uses 2 calls per scan + 1–2 calls per lookup. The app waits 2 seconds
+between calls (the 30/minute limit) and shows a session call counter.
 
-## Endpoint (terverifikasi dari dokumentasi resmi CMC)
+## Endpoints (verified from the official CMC docs)
 
 Base: `https://pro-api.coinmarketcap.com/v1` · Header: `X-CMC_PRO_API_KEY`
 
-| Endpoint | Dipakai untuk |
+| Endpoint | Used for |
 |---|---|
-| `GET /v1/cryptocurrency/listings/latest?start&limit&convert=USD&sort=date_added&sort_dir=desc&aux=...` | 3 listing terbaru |
-| `GET /v1/cryptocurrency/listings/latest?sort=market_cap&sort_dir=desc&aux=...` | 3 koin teratas by market cap |
-| `GET /v1/cryptocurrency/quotes/latest?symbol=X&convert=USD&aux=...` | Lookup satu koin + validasi key (pakai `symbol=BTC`) |
-| `GET /v1/cryptocurrency/info?symbol=X&aux=logo,description,urls,tags,platform,date_added` | Logo, deskripsi, website (lookup live) |
+| `GET /v1/cryptocurrency/listings/latest?start&limit&convert=USD&sort=date_added&sort_dir=desc&aux=...` | 3 newest listings |
+| `GET /v1/cryptocurrency/listings/latest?sort=market_cap&sort_dir=desc&aux=...` | Top 3 coins by market cap |
+| `GET /v1/cryptocurrency/quotes/latest?symbol=X&convert=USD&aux=...` | Single-coin lookup + key validation (using `symbol=BTC`) |
+| `GET /v1/cryptocurrency/info?symbol=X&aux=logo,description,urls,tags,platform,date_added` | Logo, description, website (live lookup) |
 
-`aux` yang dipakai: `num_market_pairs,cmc_rank,date_added,tags,platform,max_supply,circulating_supply,total_supply,volume_7d,volume_30d`.
-BTC/ETH dan stablecoin/wrapped (USDT/USDC/DAI/USDE/FDUSD/TUSD/USDP/PYUSD/
-WBTC/stETH/weETH/WETH/cbETH) dikecualikan dari scan — ini alat vetting
-altcoin, bukan top-10.
+`aux` fields used: `num_market_pairs,cmc_rank,date_added,tags,platform,max_supply,circulating_supply,total_supply,volume_7d,volume_30d`.
+BTC/ETH and stablecoins/wrapped tokens (USDT/USDC/DAI/USDE/FDUSD/TUSD/USDP/PYUSD/
+WBTC/stETH/weETH/WETH/cbETH) are excluded from scans — this is an altcoin
+vetting tool, not a top-10 list.
 
-Catatan: preflight CORS ke `pro-api.coinmarketcap.com` mengembalikan
-`Access-Control-Allow-Origin: *` dan mengizinkan header `X-CMC_PRO_API_KEY`,
-jadi panggilan langsung dari browser bisa jalan (dicek 2 Des 2026).
+Note: a CORS preflight to `pro-api.coinmarketcap.com` returns
+`Access-Control-Allow-Origin: *` and allows the `X-CMC_PRO_API_KEY` header,
+so direct calls from the browser work (checked 2 Dec 2026).
 
-## Aturan skor (0–100, transparan)
+## Scoring rules (0–100, transparent)
 
-Mulai dari 100, tiap aturan mengurangi poin dan mencatat alasannya di kartu:
+Starts at 100; each rule deducts points and records its reason on the card:
 
-| Aturan | Pengurangan |
+| Rule | Deduction |
 |---|---|
-| Market cap < $1 jt / < $10 jt / < $50 jt / < $250 jt | −25 / −18 / −12 / −6 |
-| Volume 24 jam = 0 | −20 |
-| Volume < 0,1% dari market cap | −12 |
-| Volume < 1% dari market cap | −4 |
+| Market cap < $1M / < $10M / < $50M / < $250M | −25 / −18 / −12 / −6 |
+| 24h volume = 0 | −20 |
+| Volume < 0.1% of market cap | −12 |
+| Volume < 1% of market cap | −4 |
 | Volume > 5x / > 2x market cap (churn) | −12 / −8 |
-| Ayunan 7/30 hari ≥ 80% / ≥ 50% / ≥ 30% / ≥ 15% | −20 / −14 / −8 / −3 |
-| Turun ≥ 30% dalam 24 jam, atau naik ≥ 100% dalam 24 jam | −5 |
-| Suplai beredar < 10% / < 25% / < 50% dari total | −15 / −10 / −5 |
-| FDV > 5x market cap (overhang unlock) | −5 |
-| Listing < 7 hari / < 30 hari / < 90 hari / < 1 tahun | −10 / −7 / −4 / −2 |
+| 7/30-day swing ≥ 80% / ≥ 50% / ≥ 30% / ≥ 15% | −20 / −14 / −8 / −3 |
+| Down ≥ 30% in 24h, or up ≥ 100% in 24h | −5 |
+| Circulating supply < 10% / < 25% / < 50% of total | −15 / −10 / −5 |
+| FDV > 5x market cap (unlock overhang) | −5 |
+| Listed < 7 days / < 30 days / < 90 days / < 1 year | −10 / −7 / −4 / −2 |
 | Rank > 2000 / > 1000 / > 500 / > 200 | −10 / −7 / −4 / −2 |
-| Market pair < 3 / < 10 | −5 / −2 |
+| Market pairs < 3 / < 10 | −5 / −2 |
 
 Verdict: **≥ 70 SAFE**, **45–69 CAUTION**, **< 45 HIGH RISK**.
-Koin tanpa data harga/market cap dan berumur < 30 hari → **NOT ENOUGH DATA**.
-Koin tanpa volume sama sekali tidak pernah bisa SAFE (maksimal CAUTION).
+A coin with no price/market-cap data and younger than 30 days → **NOT ENOUGH DATA**.
+A coin with no volume at all can never be SAFE (CAUTION at most).
 
-## Data snapshot
+## Snapshot data
 
-`data/snapshot.json` berisi 11 altcoin contoh (SOL, LINK, UNI, ARB, ONDO,
-KAITO, INIT, MOVE, BERA, SAHARA, plus 2 contoh listing kecil) dalam bentuk
-respons `listings/latest` yang asli. Nilainya ilustrasi yang realistis untuk
-demo, bukan tangkapan live — tertulis jelas di file dan di aplikasi.
-Hasil scan snapshot: 3 SAFE, 1 CAUTION, 2 HIGH RISK.
+`data/snapshot.json` holds 11 sample altcoins (SOL, LINK, UNI, ARB, ONDO,
+KAITO, INIT, MOVE, BERA, SAHARA, plus 2 small-listing examples) as genuine
+`listings/latest` responses. The values are realistic illustrations for the
+demo, not a live capture — stated clearly in the file and in the app.
+Snapshot scan result: 3 SAFE, 1 CAUTION, 2 HIGH RISK.
 
-## File
+## Files
 
-- `index.html` — struktur aplikasi
-- `app.js` — logika (skor, API, i18n ID/EN, watchlist, copy report)
-- `styles.css` — tema gelap
-- `data/snapshot.json` — data contoh
-- `tools/verify.mjs` — verifikasi headless Chrome (CDP): scan, lookup,
-  watchlist, toggle bahasa, screenshot
-- `verify-shot.png` — screenshot hasil verifikasi
+- `index.html` — app structure
+- `app.js` — logic (scoring, API, ID/EN i18n, watchlist, copy report)
+- `styles.css` — dark theme
+- `data/snapshot.json` — sample data
+- `tools/verify.mjs` — headless Chrome verification (CDP): scan, lookup,
+  watchlist, language toggle, screenshot
+- `verify-shot.png` — verification screenshot
 
-## Verifikasi (2 Des 2026)
+## Verification (2 Dec 2026)
 
 - `node --check app.js` — OK
-- Verifikasi CDP (`tools/verify.mjs`): scan snapshot jalan, 6 kartu verdict
+- CDP verification (`tools/verify.mjs`): snapshot scan works, 6 verdict cards
   (ZTR 21 HIGH RISK, SAHARA 44 HIGH RISK, INIT 52 CAUTION, SOL/LINK/UNI 97
-  SAFE), lookup `LINK` → 97, watchlist jalan, toggle ID/EN jalan,
-  **tanpa error console**.
-- Tidak ada API key di file mana pun. Author/lisensi/pemilik: `zfamsz`.
-- Belum di-deploy ke mana pun (lokal saja, sesuai instruksi).
+  SAFE), lookup `LINK` → 97, watchlist works, ID/EN toggle works,
+  **no console errors**.
+- No API key in any file. Author/license/owner: `zfamsz`.
+- Live demo: https://zfamsz.github.io/ALTGuard/ (GitHub Pages).
 
-## Yang masih butuh famsz
+## Live mode verified (3 Dec 2026)
 
-- **API key CMC gratis** untuk tes mode live dari HP: daftar di
-  https://coinmarketcap.com/api/ (akun CMC sudah ada sejak 2021), lalu
-  tempel key di aplikasi. Jangan kirim key lewat chat.
+Live mode was verified with a screen recording from the phone: key saved,
+"Live mode on", fresh CMC data fetched — BNB 97 SAFE, XRP 92 SAFE, SOL 92 SAFE,
+ZTR 21 HIGH RISK; scan result 3 safe, 3 high risk. Demo video:
+https://youtube.com/shorts/n2f_xFtmKyI
