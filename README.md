@@ -113,7 +113,7 @@ Snapshot scan result: 3 SAFE, 1 CAUTION, 2 HIGH RISK.
   SAFE), lookup `LINK` → 97, watchlist works, ID/EN toggle works,
   **no console errors**.
 - No API key in any file. Author/license/owner: `zfamsz`.
-- Live demo: https://altguard.pages.dev (Cloudflare Pages).
+- Live demo: https://zfamsz.github.io/ALTGuard/ (GitHub Pages, same as the demo video). Alternative: https://altguard.pages.dev (Cloudflare Pages).
 
 ## Live mode verified (3 Dec 2026)
 
