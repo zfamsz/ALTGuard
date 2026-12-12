@@ -41,8 +41,7 @@ a { color: var(--accent); }
 .logo {
   width: 46px; height: 46px; border-radius: 12px;
   background: linear-gradient(135deg, #3861fb, #16c784);
-  display: flex; align-items: center; justify-content: center;
-  font-weight: 800; font-size: 1.15rem; color: #fff; flex-shrink: 0;
+  object-fit: cover; flex-shrink: 0;
 }
 h1 { margin: 0; font-size: 1.7rem; line-height: 1.1; }
 .tagline { margin: 2px 0 0; color: var(--muted); font-size: 0.95rem; }
