@@ -1,11 +1,13 @@
 # AltGuard — Altcoin Safety Agent (CoinMarketCap)
 
 An AI agent that vets altcoins from **CoinMarketCap market data** before you buy in.
-Sibling of [TailGuard](https://github.com/zfamsz/tailguard) (which uses CoinGecko
+Sibling of TailGuard (which uses CoinGecko
 onchain data for new Solana tokens). AltGuard uses the CoinMarketCap API v1 for
 general altcoins: market cap, volume, volatility, supply, listing age.
 
 Author: **zfamsz** · License: MIT
+
+Built for the CoinMarketCap API Hackathon, Round 2 (DoraHacks).
 
 ## Honest first: what it CANNOT check
 
@@ -112,8 +114,7 @@ Snapshot scan result: 3 SAFE, 1 CAUTION, 2 HIGH RISK.
   (ZTR 21 HIGH RISK, SAHARA 44 HIGH RISK, INIT 52 CAUTION, SOL/LINK/UNI 97
   SAFE), lookup `LINK` → 97, watchlist works, ID/EN toggle works,
   **no console errors**.
-- No API key in any file. Author/license/owner: `zfamsz`.
-- Live demo: https://zfamsz.github.io/ALTGuard/ (GitHub Pages, same as the demo video). Alternative: https://altguard.pages.dev (Cloudflare Pages).
+- No API key in any file.
 
 ## Live mode verified (3 Dec 2026)
 
