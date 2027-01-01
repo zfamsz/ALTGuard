@@ -652,6 +652,15 @@ async function investigateLive(symbol) {
 
 /* ---------- Events ---------- */
 function bind() {
+  const themeBtn = $("theme-toggle");
+  const syncThemeBtn = () => { themeBtn.textContent = document.documentElement.dataset.theme === "light" ? "Dark" : "Light"; };
+  syncThemeBtn();
+  themeBtn.addEventListener("click", () => {
+    const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem("altguard-theme", next); } catch (e) {}
+    syncThemeBtn();
+  });
   $("run-scan").addEventListener("click", runScan);
   $("lang-toggle").addEventListener("click", () => {
     state.lang = state.lang === "en" ? "id" : "en";
