@@ -78,6 +78,17 @@
     <div id="watchlist"></div>
   </section>
 
+
+  <section class="panel" id="faq">
+    <h2 data-i18n="faq_title">FAQ</h2>
+    <details class="faq"><summary data-i18n="faq1_q">What is AltGuard?</summary><p class="muted" data-i18n="faq1_a">AltGuard is an AI agent that vets altcoins from CoinMarketCap market data before you buy in. It gives every coin a transparent 0-100 score with the reasons behind it — market data only, no onchain claims.</p></details>
+    <details class="faq"><summary data-i18n="faq2_q">Is AltGuard free?</summary><p class="muted" data-i18n="faq2_a">Yes. The demo runs on snapshot data with no account. For live data, paste your own free CoinMarketCap Basic API key — it stays in your browser only.</p></details>
+    <details class="faq"><summary data-i18n="faq3_q">How do I check an altcoin?</summary><p class="muted" data-i18n="faq3_a">Type a symbol into Investigate any altcoin, or run the agent scan. AltGuard checks market cap, trading volume, volatility, circulating supply, listing age, and market pairs, then scores the risk. A good score is not a guarantee.</p></details>
+    <details class="faq"><summary data-i18n="faq4_q">What does the score mean?</summary><p class="muted" data-i18n="faq4_a">Scores run 0-100. Higher looks healthier: SAFE, CAUTION, HIGH RISK, or NOT ENOUGH DATA when a coin is too new to verify. Every verdict lists exactly why it got that score.</p></details>
+    <details class="faq"><summary data-i18n="faq5_q">Where does the data come from?</summary><p class="muted" data-i18n="faq5_a">CoinMarketCap API market data only. CoinMarketCap does not publish holder concentration, liquidity locks, or contract data, so AltGuard cannot check those. No wallet connection is needed and AltGuard never holds your funds.</p></details>
+    <details class="faq"><summary data-i18n="faq6_q">How do I get a CoinMarketCap API key?</summary><p class="muted" data-i18n="faq6_a">Create a free Basic key on the CoinMarketCap API page, then paste it in the CoinMarketCap API key panel below to switch from snapshot to live mode.</p></details>
+  </section>
+
   <section class="panel" id="key-panel">
     <h2 data-i18n="key_title">CoinMarketCap API key</h2>
     <p class="muted" data-i18n="key_hint">Live mode needs your own free key. It stays in this browser only and is never sent anywhere except pro-api.coinmarketcap.com.</p>
@@ -91,6 +102,19 @@
 </main>
 
 <footer>
+  <nav class="footer-nav" aria-label="Footer">
+    <div class="footer-col">
+      <h3 data-i18n="foot_product">Product</h3>
+      <a href="#faq" data-i18n="foot_how">How it works</a>
+      <a href="#key-panel" data-i18n="foot_live">Go live</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <div class="footer-col">
+      <h3 data-i18n="foot_build">Build</h3>
+      <a href="https://github.com/zfamsz/ALTGuard#readme" target="_blank" rel="noopener">Docs</a>
+      <a href="https://github.com/zfamsz/tailguard" target="_blank" rel="noopener">TailGuard</a>
+    </div>
+  </nav>
   <p class="muted small" data-i18n="disclaimer">Not financial advice. Scores are rule-based heuristics from public market data only — no holder, liquidity-lock or contract checks exist in this data. Data by CoinMarketCap API.</p>
   <p class="small">AltGuard · Built by zfamsz · <a href="https://github.com/zfamsz/ALTGuard" target="_blank" rel="noopener">Source</a></p>
 </footer>
